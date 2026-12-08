@@ -1,0 +1,25 @@
+# Site settings. Page text, the menu and publications are edited in Pages CMS.
+title: Roseanna Sommers
+description: Roseanna Sommers is a social psychologist and law professor at the University of Michigan who studies how the law misunderstands people and people misunderstand the law.
+url: https://www.roseannasommers.com
+exclude:
+- README.md
+defaults:
+- scope:
+    path: ''
+  values:
+    layout: default
+- scope:
+    path: index.html
+  values:
+    layout: about
+    wide: true
+- scope:
+    path: contact.html
+  values:
+    layout: contact
+    wide: true
+- scope:
+    path: publications.html
+  values:
+    wide: true

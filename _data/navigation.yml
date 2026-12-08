@@ -1,0 +1,12 @@
+# The menu at the top of every page, in order. Edited in Pages CMS under "Menu".
+items:
+- label: About
+  link: /
+- label: Publications
+  link: /publications.html
+- label: PALS Lab
+  link: /pals-lab.html
+- label: CV
+  link: /s/Sommers-CV.pdf
+- label: Contact
+  link: /contact.html

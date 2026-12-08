@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.url == "/" -%}
+{%- assign full_title = site.title -%}
+{%- else -%}
+{%- capture full_title -%}{{ page.title | strip_html }} | {{ site.title }}{%- endcapture -%}
+{%- endif %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ site.description | escape }}">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ site.description | escape }}">
+<meta property="og:image" content="https://www.roseannasommers.com/img/roseanna-sommers.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="bar">
+<a class="name" href="/">{{ site.title }}</a>
+<nav aria-label="Main">{% for item in site.data.navigation.items %}<a href="{{ item.link }}"{% if item.link == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+</div>
+</header>
+<main id="main" class="{% if page.wide %}wide{% else %}col{% endif %}">
+{% if page.back %}<p class="back"><a href="/experimental-jurisprudence.html">Experimental jurisprudence</a></p>
+{% endif %}{% unless page.layout == "about" or page.layout == "contact" %}<h1>{{ page.title }}</h1>
+{% endunless %}{% if page.notice and page.notice != "" %}<p class="notice"><strong>{{ page.notice }}</strong></p>
+{% endif %}{{ content }}
+{% assign n_events = page.events | size %}{% if n_events > 0 %}<h2>Past events</h2>
+<ul class="events">{% for e in page.events %}<li><a href="{{ e.link }}">{{ e.title }}</a><span>{{ e.date }}</span></li>{% endfor %}</ul>
+{% endif %}</main>
+<footer class="foot">
+<div class="bar">
+<p>Roseanna Sommers, University of Michigan Law School</p>
+<p><a href="/contact.html">Contact</a></p>
+</div>
+</footer>
+</body>
+</html>
