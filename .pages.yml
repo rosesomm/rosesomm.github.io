@@ -1,0 +1,244 @@
+# Pages CMS settings: what the point-and-click editor shows. See pagescms.org/docs
+media:
+- name: images
+  label: Images
+  input: img
+  output: /img
+  categories:
+  - image
+- name: files
+  label: Files (PDFs)
+  input: s
+  output: /s
+  extensions:
+  - pdf
+  - docx
+  - doc
+  - xlsx
+  - csv
+  - pptx
+content:
+- name: menu
+  label: Menu
+  type: file
+  path: _data/navigation.yml
+  fields:
+  - name: items
+    label: Menu items (in order)
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: Text in the menu
+      type: string
+      required: true
+    - name: link
+      label: Link
+      type: string
+      required: true
+      description: A page such as /publications.html, or a file such as /s/Sommers-CV.pdf. The home page is /
+- name: about
+  label: About (home page)
+  type: file
+  path: index.html
+  fields:
+  - name: title
+    label: Name
+    type: string
+    required: true
+  - name: role
+    label: Line under your name
+    type: string
+  - name: photo
+    label: Photo
+    type: image
+    options:
+      media: images
+  - name: body
+    label: Bio
+    type: rich-text
+    options:
+      format: html
+      media: images
+- name: publications
+  label: Publications
+  type: file
+  path: _data/publications.yml
+  fields:
+  - name: articles
+    label: Articles
+    type: object
+    list: true
+    description: Newest first. Add an entry, then drag it to where it belongs.
+    fields:
+    - name: year
+      label: Year
+      type: string
+      description: Shown in the left column, for example 2026 or In press
+    - name: citation
+      label: Citation
+      type: rich-text
+      description: Bold your name, italicize the journal, and link the title.
+      options:
+        format: html
+        media: false
+    - name: links
+      label: Extra links (optional)
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Link text
+        type: string
+        description: For example Pre-print, Appendix or PDF
+      - name: url
+        label: Web address
+        type: string
+        description: A full address, or a file you uploaded such as /s/my-paper.pdf
+  - name: chapters
+    label: Book chapters
+    type: object
+    list: true
+    description: Newest first. Add an entry, then drag it to where it belongs.
+    fields:
+    - name: year
+      label: Year
+      type: string
+      description: Shown in the left column, for example 2026 or In press
+    - name: citation
+      label: Citation
+      type: rich-text
+      description: Bold your name, italicize the journal, and link the title.
+      options:
+        format: html
+        media: false
+    - name: links
+      label: Extra links (optional)
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Link text
+        type: string
+        description: For example Pre-print, Appendix or PDF
+      - name: url
+        label: Web address
+        type: string
+        description: A full address, or a file you uploaded such as /s/my-paper.pdf
+  - name: press
+    label: Popular press
+    type: object
+    list: true
+    description: Newest first. Add an entry, then drag it to where it belongs.
+    fields:
+    - name: year
+      label: Year
+      type: string
+      description: Shown in the left column, for example 2026 or In press
+    - name: citation
+      label: Citation
+      type: rich-text
+      description: Bold your name, italicize the journal, and link the title.
+      options:
+        format: html
+        media: false
+    - name: links
+      label: Extra links (optional)
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Link text
+        type: string
+        description: For example Pre-print, Appendix or PDF
+      - name: url
+        label: Web address
+        type: string
+        description: A full address, or a file you uploaded such as /s/my-paper.pdf
+- name: pals
+  label: PALS Lab
+  type: file
+  path: pals-lab.html
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: notice
+    label: Highlighted notice (optional)
+    type: string
+    description: Shown in a yellow box at the top of the page. Leave blank to hide it.
+  - name: body
+    label: Page text
+    type: rich-text
+    options:
+      format: html
+      media: images
+- name: contact
+  label: Contact
+  type: file
+  path: contact.html
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: photo
+    label: Photo
+    type: image
+    options:
+      media: images
+  - name: photo_alt
+    label: Photo description
+    type: string
+    description: A short description for people using screen readers
+  - name: body
+    label: Page text
+    type: rich-text
+    options:
+      format: html
+      media: images
+- name: students
+  label: For students
+  type: file
+  path: for-students.html
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: body
+    label: Page text
+    type: rich-text
+    options:
+      format: html
+      media: images
+- name: ej
+  label: Experimental jurisprudence
+  type: file
+  path: experimental-jurisprudence.html
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: body
+    label: Page text
+    type: rich-text
+    options:
+      format: html
+      media: images
+  - name: events
+    label: Past events
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Event
+      type: string
+    - name: link
+      label: Link
+      type: string
+    - name: date
+      label: Date
+      type: string
